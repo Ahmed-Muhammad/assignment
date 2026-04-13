@@ -1,0 +1,90 @@
+name : gazzer_assesment
+description : "iTunes Top 100 Albums - Architecture & Assessment Project"
+publish_to : 'none'
+
+version : 1.0.0+1
+
+environment :
+  # Updated to support the latest stable Dart features
+  sdk : '>=3.5.0 <4.0.0'
+
+dependencies :
+  flutter :
+    sdk : flutter
+  
+  # --- State Management & Logic ---
+  # Business Logic Component: Separates UI from logic
+  flutter_bloc : ^9.1.1
+  # Simplifies value equality for Dart objects (essential for Bloc states)
+  equatable : ^2.0.8
+  # Functional programming tools like Either (Left for failure, Right for success)
+  dartz : ^0.10.1
+  
+  # --- Dependency Injection ---
+  # Service locator to access objects from anywhere
+  get_it : ^9.2.1
+  # Code generation annotations for get_it to automate DI setup
+  injectable : ^2.7.1+4
+  
+  # --- Navigation ---
+  # Declarative routing based on the URL-like patterns (Google's official router)
+  go_router : ^17.2.0
+  
+  # --- Networking ---
+  # Powerful HTTP client for API requests with interceptors and global config
+  dio : ^5.9.2
+  # Interceptor that logs network requests and responses in a readable format
+  pretty_dio_logger : ^1.4.0
+  
+  # --- UI & UX Improvements ---
+  # Efficiently loads and caches images from the web with placeholder support
+  cached_network_image : ^3.4.1
+  # Adds a "shimmer" effect while data is loading (skeleton screens)
+  shimmer : ^3.0.0
+  # Simplifies adding space between widgets (alternative to SizedBox)
+  gap : ^3.0.1
+  
+  # --- Utils ---
+  # Beautifully formatted logs for debugging (colors, levels, stack traces)
+  logger : ^2.7.0
+  # Allows opening links, making calls, or sending emails from the app
+  url_launcher : ^6.3.2
+
+dev_dependencies :
+  flutter_test :
+    sdk : flutter
+  
+  # --- Code Generation ---
+  # The engine that runs code generators (injectable, etc.)
+  build_runner : ^2.13.1
+  # Generator logic for the injectable package
+  injectable_generator : ^2.12.1
+  
+  # --- Analysis & Assets ---
+  # Recommended lint rules for Flutter to ensure clean, idiomatic code
+  flutter_lints : ^6.0.0
+  # Automates the creation of Android and iOS app icons
+  flutter_launcher_icons : ^0.14.4
+
+# Config for flutter_launcher_icons
+flutter_launcher_icons :
+  android : "launcher_icon"
+  ios : true
+  image_path : "assets/images/app_icon.png"
+
+flutter :
+  uses-material-design : true
+  
+  # Custom fonts configuration
+  fonts :
+    - family : BricolageGrotesque
+      fonts :
+        - asset : assets/fonts/bricolage_grotesque/BricolageGrotesque-Regular.ttf
+        - asset : assets/fonts/bricolage_grotesque/BricolageGrotesque-Medium.ttf
+          weight : 500
+        - asset : assets/fonts/bricolage_grotesque/BricolageGrotesque-SemiBold.ttf
+          weight : 600
+        - asset : assets/fonts/bricolage_grotesque/BricolageGrotesque-Bold.ttf
+          weight : 700
+        - asset : assets/fonts/bricolage_grotesque/BricolageGrotesque-ExtraBold.ttf
+          weight : 800
